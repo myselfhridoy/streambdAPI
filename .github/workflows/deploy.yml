@@ -2,7 +2,13 @@ name: Generate API and Deploy
 
 on:
   workflow_dispatch: # Allow manual trigger via API or button
-  # Updated to force fresh GitHub Pages deployment and clear CDN cache
+  # Toffee live addresses embed a subscriber token that dies exactly 60
+  # minutes after it is minted (measured: Expires - Starts = 3600), and the
+  # encrypted API is a static file, so it must be rebuilt inside that window
+  # or every Toffee source answers 403. 20 minutes leaves >= 40 minutes of
+  # validity. Public repo => free Actions minutes.
+  schedule:
+    - cron: '*/20 * * * *'
 
 permissions:
   contents: write
